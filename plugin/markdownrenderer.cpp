@@ -3,8 +3,6 @@
 #include <QFile>
 
 MarkdownRenderer::MarkdownRenderer(QObject* parent) : QObject(parent), m_sourcePath(), m_watcher(this), m_textDocument(nullptr) {
-    qDebug() << "MarkdownRenderer constructed";
-
     connect(&m_watcher, SIGNAL(created(const QString&)),
             this, SLOT(markdownFileChanged(const QString&)));
     connect(&m_watcher, SIGNAL(dirty(const QString&)),
@@ -29,6 +27,8 @@ void MarkdownRenderer::setSource(const QString& source) {
     renderFile(source);
 
     m_sourcePath = source;
+
+    qDebug() << "Source path changed: " << source;
 
     Q_EMIT sourceChanged();
 }
