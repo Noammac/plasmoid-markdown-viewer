@@ -1,0 +1,22 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "noam@barnea.xyz",
+                "Name": "Noam Barnea",
+                "Name[he]": "נעם ברנע"
+            }
+        ],
+        "Category": "Graphics",
+        "Description": "Markdown rendering widget",
+        "FormFactors": ["desktop"],
+        "Icon": "text-markdown",
+        "Id": "xyz.barnea.markdownviewer",
+        "Name": "Markdown Viewer",
+        "Version": "1"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "KPackageStructure": "Plasma/Applet"
+}
