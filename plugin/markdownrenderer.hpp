@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QQmlEngine>
 #include <QFileSystemWatcher>
+#include <KDirWatch>
 #include <QString>
 #include <QQuickTextDocument>
 
@@ -30,7 +31,8 @@ Q_SIGNALS:
     void sourceChanged();
 
 private:
-    QFileSystemWatcher m_watcher;
+    QString m_sourcePath;
+    KDirWatch m_watcher;
     QQuickTextDocument* m_textDocument;
 
     void renderFile(const QString& path);
