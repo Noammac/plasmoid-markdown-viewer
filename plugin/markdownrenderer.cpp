@@ -2,7 +2,12 @@
 #include <QFileInfo>
 #include <QFile>
 
-MarkdownRenderer::MarkdownRenderer(QObject* parent) : QObject(parent), m_sourcePath(), m_watcher(this), m_textDocument(nullptr) {
+MarkdownRenderer::MarkdownRenderer(QObject* parent) : QObject(parent), m_sourcePath(), m_reloadTimer(this),
+    m_watcher(this), m_textDocument(nullptr) {
+    m_reloadTimer.setSingleShot(true);
+
+    connect(&m_reloadTimer, SIGNAL(timeout()),
+            this, SLOT(reloadMarkdownFile()));
     connect(&m_watcher, SIGNAL(created(const QString&)),
             this, SLOT(markdownFileChanged(const QString&)));
     connect(&m_watcher, SIGNAL(dirty(const QString&)),
@@ -54,7 +59,20 @@ void MarkdownRenderer::setTextDocument(QQuickTextDocument* textDocument) {
 void MarkdownRenderer::markdownFileChanged(const QString& path) {
     qDebug() << "Watched file changed! " << path;
 
-    renderFile(path);
+    // As explained in Okular's source code (part/part.cpp), the timer will restart if this is
+    // called while the timer's ongoing.
+    m_reloadTimer.start(750);
+}
+
+void MarkdownRenderer::reloadMarkdownFile() {
+    qDebug() << "File reload timer timed out";
+
+    if (m_sourcePath.isEmpty()) {
+        qDebug() << "No source path";
+        return;
+    }
+
+    renderFile(m_sourcePath);
 }
 
 void MarkdownRenderer::renderFile(const QString& path) {

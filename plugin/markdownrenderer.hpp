@@ -3,8 +3,9 @@
 #include <QObject>
 #include <QQmlEngine>
 #include <QFileSystemWatcher>
-#include <KDirWatch>
 #include <QString>
+#include <QTimer>
+#include <KDirWatch>
 #include <QQuickTextDocument>
 
 class MarkdownRenderer : public QObject {
@@ -27,11 +28,16 @@ public:
 public Q_SLOTS:
     Q_SLOT void markdownFileChanged(const QString& path);
 
+    /// Allows for setting a short timeout before attempting to reload the file. Prevent constant
+    /// reloads in the case of frequent bite-sized writes. Idea stolen from Okular.
+    Q_SLOT void reloadMarkdownFile();
+
 Q_SIGNALS:
     void sourceChanged();
 
 private:
     QString m_sourcePath;
+    QTimer m_reloadTimer;
     KDirWatch m_watcher;
     QQuickTextDocument* m_textDocument;
 
