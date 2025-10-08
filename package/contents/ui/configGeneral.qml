@@ -1,3 +1,4 @@
+import QtCore 
 import QtQuick 2.0
 import QtQuick.Layouts 1.0
 import QtQuick.Controls 2.5 as QQC2
@@ -31,7 +32,7 @@ KCM.SimpleKCM {
 
                     sourceComponent: QQD.FileDialog {
                         id: fileDialog
-                        currentFolder: "$HOME"
+                        currentFolder: StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]
                         options: QQD.FileDialog.ReadOnly
                         nameFilters: [
                             "Markdown files (*.md)",
