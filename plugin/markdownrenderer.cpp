@@ -29,9 +29,12 @@ void MarkdownRenderer::setSource(const QString& source) {
 
     m_watcher.removeFile(m_sourcePath);
     m_watcher.addFile(source);
-    renderFile(source);
-
     m_sourcePath = source;
+
+    // If the source and textDocument are set at the same time (e.g. from the QML), we'd like one
+    // render call to be dispatched. In the source is set significantly after the textDocument
+    // (e.g. source requires user choice), then this delay is barely noticable.
+    m_reloadTimer.start(100);
 
     qDebug() << "Source path changed: " << source;
 
@@ -52,7 +55,7 @@ void MarkdownRenderer::setTextDocument(QQuickTextDocument* textDocument) {
     m_textDocument->textDocument()->clear();
 
     if (!m_sourcePath.isEmpty()) {
-        renderFile(m_sourcePath);
+        m_reloadTimer.start(250);
     }
 }
 
