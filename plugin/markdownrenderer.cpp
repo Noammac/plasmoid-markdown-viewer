@@ -1,6 +1,10 @@
 #include "markdownrenderer.hpp"
 #include <QFileInfo>
 #include <QFile>
+#include <Kirigami/Platform/PlatformTheme>
+#include <qqml.h>
+
+using Kirigami::Platform::PlatformTheme;
 
 MarkdownRenderer::MarkdownRenderer(QObject* parent) : QObject(parent), m_sourcePath(), m_reloadTimer(this),
     m_watcher(this), m_textDocument(nullptr) {
@@ -82,19 +86,39 @@ void MarkdownRenderer::renderFile(const QString& path) {
     qDebug() << "Rendering file: " << path;
 
     if (m_textDocument == nullptr) {
-        qDebug() << "No text document...";
+        qDebug() << "Attempted to render without text document...";
         return;
     }
 
     QFileInfo markdownFileInfo(path);
     if (!markdownFileInfo.exists() || !markdownFileInfo.isFile()) {
         qDebug() << "Markdown file does not exist or isn't a file";
-        m_textDocument->textDocument()->clear();
+        showError(QString::fromUtf8("File does not exist: ").append(path));
         return;
     }
     
     QFile markdownFile(path);
-    markdownFile.open(QIODeviceBase::OpenModeFlag::ReadOnly);
+    if (!markdownFile.open(QIODeviceBase::OpenModeFlag::ReadOnly)) {
+        showError(QString::fromUtf8("Failed to open specified file: ").append(path));
+        return;
+    }
     m_textDocument->textDocument()->setMarkdown(QString::fromUtf8(markdownFile.readAll()));
     markdownFile.close();
+}
+
+void MarkdownRenderer::showError(const QString& errorMessage) {
+    if (m_textDocument == nullptr) {
+        qDebug() << "Attempted to show error without text document...";
+        return;
+    }
+
+    /// @see https://discuss.kde.org/t/how-to-get-correctly-kirigami-theme-colors/654
+    static PlatformTheme* theme = reinterpret_cast<PlatformTheme*>(
+        qmlAttachedPropertiesObject<PlatformTheme>(this, true)
+    );
+
+    const auto errorColor = theme->negativeTextColor().name();
+    m_textDocument->textDocument()->setHtml(
+        QString::fromUtf8("<h1 style=\"color: %1;\">Error: %2</h1>").arg(errorColor, errorMessage)
+    );
 }

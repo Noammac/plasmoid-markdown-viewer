@@ -42,4 +42,5 @@ private:
     QQuickTextDocument* m_textDocument;
 
     void renderFile(const QString& path);
+    void showError(const QString& errorMessage);
 };

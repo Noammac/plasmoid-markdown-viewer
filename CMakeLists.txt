@@ -22,6 +22,7 @@ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS
 )
 find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
     Config
+    KirigamiPlatform
 )
 find_package(Plasma REQUIRED)
 
@@ -38,6 +39,7 @@ ecm_add_qml_module(markdownviewer
 target_sources(markdownviewer PRIVATE ${markdownviewerplugin_SRCS})
 target_link_libraries(markdownviewer PRIVATE
     Plasma::Plasma
+    KF6::KirigamiPlatform
     Qt::Core
     Qt::Qml
     Qt::Quick
