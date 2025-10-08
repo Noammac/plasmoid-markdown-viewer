@@ -16,6 +16,6 @@ Unfortunately KDE's CMake definitions do not allow for a rootless installation, 
 
 ## TODO
 
-- [ ] Show configuration button when no file is chosen
+- [X] Show configuration button when no file is chosen
 - [ ] Figure out how to limit sizes correctly
 - [ ] Consider rendering markdown to HTML and displaying that (like in Okular)
