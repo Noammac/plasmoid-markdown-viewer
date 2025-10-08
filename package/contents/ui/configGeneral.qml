@@ -39,7 +39,12 @@ KCM.SimpleKCM {
                             "All files (*)",
                         ]
                         onAccepted: {
-                            sourcePath.text = new URL(fileDialog.selectedFile).pathname
+                            // I'd rather convert the URL to a path here than deal with a QUrl
+                            // on the renderer side...
+                            var sourceURl = new URL(fileDialog.selectedFile)
+                            if (sourceURL.protocol == "file:") {
+                                sourcePath.text = sourceURL.pathname
+                            }
                             fileDialogLoader.active = false
                         }
                         onRejected: {
