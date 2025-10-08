@@ -23,12 +23,11 @@ PlasmoidItem {
 
         readOnly: true
         color: PlasmaCore.Theme.textColor
-        textFormat: TextEdit.MarkdownText
         wrapMode: TextEdit.Wrap
     }
 
     MarkdownRenderer {
         textDocument: textview.textDocument
-        source: "/home/noammac/test.md"
+        source: plasmoid.configuration.sourcePath
     }
 }
